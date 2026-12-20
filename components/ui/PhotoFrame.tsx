@@ -22,7 +22,7 @@ const radiusClasses: Record<PhotoFrameRadius, string> = {
   24: "rounded-row",
   28: "rounded-photo-xl",
   32: "rounded-photo-2xl",
-  arch: "rounded-t-pill rounded-b-row",
+  arch: "rounded-t-arch rounded-b-row",
 };
 
 const borderClasses: Record<2 | 3, string> = {

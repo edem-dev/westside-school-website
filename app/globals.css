@@ -31,7 +31,7 @@
   --text-h2--font-weight: 900;
 
   --text-h3: clamp(1.25rem, 1.18rem + 0.31vw, 1.375rem);
-  --text-h3--line-height: 1.25;
+  --text-h3--line-height: normal;
   --text-h3--font-weight: 900;
 
   --text-body: clamp(1rem, 0.93rem + 0.31vw, 1.125rem);
@@ -39,23 +39,27 @@
   --text-body--font-weight: 500;
 
   --text-small: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-  --text-small--line-height: 1.5;
+  --text-small--line-height: 1.55;
   --text-small--font-weight: 500;
 
   --text-meta: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
-  --text-meta--line-height: 1.45;
+  --text-meta--line-height: 1.55;
   --text-meta--font-weight: 500;
+
+  --text-meta-strong: 0.875rem;
+  --text-meta-strong--line-height: 1.55;
+  --text-meta-strong--font-weight: 800;
 
   --text-label: 0.875rem;
   --text-label--line-height: 1.3;
   --text-label--font-weight: 800;
 
   --text-tag: 0.8125rem;
-  --text-tag--line-height: 1.2;
+  --text-tag--line-height: normal;
   --text-tag--font-weight: 800;
 
   --text-sticker: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem);
-  --text-sticker--line-height: 1.2;
+  --text-sticker--line-height: normal;
   --text-sticker--font-weight: 800;
 
   --text-nav: 0.9375rem;
@@ -63,7 +67,7 @@
   --text-nav--font-weight: 700;
 
   --text-eyebrow: 0.875rem;
-  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--line-height: normal;
   --text-eyebrow--font-weight: 800;
 
   --text-thanks: clamp(3.25rem, 1.66rem + 6.78vw, 6rem);
@@ -78,6 +82,9 @@
 
   /* Layout */
   --container-page: 75rem;
+  --container-hero: 26rem;
+  --container-copy: 32.5rem;
+  --container-copy-wide: 40rem;
 
   --spacing-section-mobile: 3.5rem;
   --spacing-section-tablet: 4.5rem;
@@ -96,6 +103,7 @@
   --radius-photo-md: 1.25rem;
   --radius-row: 1.5rem;
   --radius-card: 1.75rem;
+  --radius-arch: 17.5rem;
   --radius-photo-xl: 1.75rem;
   --radius-photo-2xl: 2rem;
   --radius-feature: 2.75rem;
