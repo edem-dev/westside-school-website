@@ -70,7 +70,9 @@ export function Hero({ content }: HeroProps) {
               ))}
             </ul>
             <div>
-              <p className="text-small font-bold text-navy">{proofTitle}</p>
+              <p className="text-small leading-[normal] font-bold text-navy">
+                {proofTitle}
+              </p>
               <p className="text-meta text-muted">{proofText}</p>
             </div>
           </div>

@@ -1,7 +1,16 @@
 import Image from "next/image";
 import { cn } from "@/lib/cn";
 
-type PhotoFrameRadius = 16 | 18 | 20 | 24 | 28 | 32 | "arch";
+type PhotoFrameRadius =
+  | 16
+  | 18
+  | 20
+  | 24
+  | 28
+  | 32
+  | "arch"
+  | "arch-founder"
+  | "arch-staff";
 
 type PhotoFrameProps = {
   radius?: PhotoFrameRadius;
@@ -23,6 +32,8 @@ const radiusClasses: Record<PhotoFrameRadius, string> = {
   28: "rounded-photo-xl",
   32: "rounded-photo-2xl",
   arch: "rounded-t-arch rounded-b-row",
+  "arch-founder": "rounded-t-arch-founder rounded-b-row",
+  "arch-staff": "rounded-t-arch-staff rounded-b-tile-lg",
 };
 
 const borderClasses: Record<2 | 3, string> = {
@@ -61,7 +72,7 @@ export function PhotoFrame({
           className="object-cover"
         />
       ) : (
-        <span className="absolute inset-0 grid place-items-center px-4 text-center text-small font-extrabold text-muted">
+        <span className="absolute inset-0 grid place-items-center px-4 text-center text-small leading-[normal] font-extrabold text-muted">
           {label ?? "Photo"}
         </span>
       )}

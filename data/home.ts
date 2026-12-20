@@ -1,5 +1,5 @@
 import type { AccentTone } from "@/lib/tone";
-import type { CtaBandContent, LinkContent } from "@/data/types";
+import type { LinkContent } from "@/data/types";
 
 export type HomeHeroContent = {
   badge: string;
@@ -108,8 +108,3 @@ export const homeFaqSection: FaqSectionContent = {
   action: { label: "See all FAQs", href: "/faqs" },
 };
 
-export const homeCta: CtaBandContent = {
-  title: "Come and see Westside for yourself",
-  description: "Book a tour and meet our teachers.",
-  cta: { label: "Book a school tour", href: "/book-a-tour" },
-};

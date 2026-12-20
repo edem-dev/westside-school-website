@@ -3,10 +3,10 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { FaqList } from "@/components/sections/FaqList";
 import { Hero } from "@/components/sections/Hero";
 import { MarqueeStrip } from "@/components/sections/MarqueeStrip";
+import { tourCta } from "@/data/ctas";
 import { homeFaqs } from "@/data/faqs";
 import {
   homeAnnouncementsSection,
-  homeCta,
   homeFaqSection,
   homeHero,
   marqueeItems,
@@ -19,7 +19,8 @@ export function HomePage() {
       <MarqueeStrip items={marqueeItems} />
       <AnnouncementsGrid {...homeAnnouncementsSection} />
       <FaqList {...homeFaqSection} items={homeFaqs} />
-      <CtaBand {...homeCta} />
+      <CtaBand {...tourCta} />
     </main>
   );
 }
+

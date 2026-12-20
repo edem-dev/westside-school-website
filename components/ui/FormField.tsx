@@ -16,7 +16,7 @@ export function FormField({
   className,
 }: FormFieldProps) {
   return (
-    <div className={cn("mb-4", className)}>
+    <div className={cn("mb-4 leading-[normal]", className)}>
       <Label htmlFor={id}>{label}</Label>
       <div className="mt-1.5">{children}</div>
     </div>

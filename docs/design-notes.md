@@ -62,17 +62,27 @@ headings 900.
 | --- | --- | --- | --- | --- | --- |
 | `h1` | 44px → 76px | 76px | 1.02 | -2px (-0.026em) | 900 |
 | `h2` | 30px → 44px | 44px | 1.1 | -1px (-0.023em) | 900 |
-| `h3` | 20px → 22px | 22px | 1.25 | 0 | 900 |
+| `h3` | 20px → 22px | 22px | normal | 0 | 900 |
 | `body` | 16px → 18px | 18px | 1.55 | 0 | 500 |
-| `small` | 15px → 16px | 16px | 1.5 | 0 | 500 |
-| `meta` | 14px → 15px | 15px | 1.45 | 0 | 500 |
-| `label` | 14px | 14px | 1.3 | 0 | 800 |
-| `tag` | 13px | 13px | 1.2 | 0 | 800 |
-| `sticker` | 13px → 15px | 15px | 1.2 | 0 | 800 |
+| `small` | 15px → 16px | 16px | 1.55 | 0 | 500 |
+| `meta` | 14px → 15px | 15px | 1.55 | 0 | 500 |
+| `meta-strong` | 14px | 14px | 1.55 | 0 | 800 |
+| `label` | 14px | 14px | normal | 0 | 800 |
+| `tag` | 13px | 13px | normal | 0 | 800 |
+| `sticker` | 13px → 15px | 15px | normal | 0 | 800 |
 | `nav` | 15px | 15px | 1.2 | 0 | 700 |
-| `eyebrow` | 14px | 14px | 1.2 | 0 | 800 |
-| `decorative-thanks` | clamp 52px → 96px | 96px | 1.1 | -1px | 900 |
-| `decorative-404` | clamp 96px → 200px | 200px | 1 | -6px | 900 |
+| `eyebrow` | 14px | 14px | normal | 0 | 800 |
+| `decorative-thanks` | clamp 52px → 96px | 96px | 1.02 | -1px (-0.021em) | 900 |
+| `decorative-404` | clamp 96px → 200px | 200px | 1 | -6px (-0.03em) | 900 |
+
+Line-height rule: the design stylesheet only sets explicit line heights on `h1` (1.02), `h2` (1.1)
+and `p` (1.55). Everything else (h3, labels, tags, stickers, badges, buttons, inputs, photo labels)
+inherits Chrome's `line-height: normal`. In Nunito that resolves to a **1.375** ratio
+(16px → 22px, 14px → 19px, 13px → 18px). Tailwind's `leading-normal` is 1.5 and is therefore wrong
+for those boxes — use the arbitrary value `leading-[normal]` wherever the design relies on the
+browser default (form labels/fields, key-date rows, feature card icon line, thank-you icon row,
+hero proof title, photo placeholder label). Sub-pixel tracking on large display text is expressed
+in `em` so it scales with the clamp.
 
 ### Shape, border and shadow
 
@@ -130,14 +140,46 @@ tinted footer (logo + name, 4 links, copyright).
 ## Component plan
 
 - Tier 1 `components/ui/`: Button, Badge, Sticker, Tag, Chip, Logo, Container, Heading,
-  SquiggleUnderline, Icons, Input, Textarea, Label, FormField, PhotoFrame, Card.
+  SquiggleUnderline, Icons, Input, Textarea, Label, FormField, PhotoFrame, Card (all implemented).
 - Tier 2 `components/layout/`: Navbar, MobileMenu (client), Footer.
-- Tier 2 `components/sections/`: Hero, MarqueeStrip, AnnouncementsGrid, FaqList, CtaBand,
-  ValuesGrid, FoundersGrid, StepsGrid, KeyDatesCard, EnquiryForm (client), EventsList, GalleryGrid,
-  StaffGrid, DocumentList, ContactInfoGrid, TourForm (client), ActivitiesGrid, FeaturesGrid,
-  VacanciesList, PolicyGrid, PageHeader, FilterChips, ContactForm (client).
-- Tier 3 `components/pages/`: one composition per screen.
+- Tier 2 `components/sections/`: Hero, MarqueeStrip, AnnouncementsGrid, FeaturedAnnouncement,
+  FaqList, FaqAccordion, CtaBand, ValuesGrid, FoundersGrid, StepsGrid, KeyDatesCard, FormCard
+  (client, shared by enquiry / tour / contact forms), EventsList, GalleryGrid, StaffGrid,
+  DocumentList, ContactInfoGrid, ActivitiesGrid, FeaturesGrid, VacanciesList, PolicyGrid,
+  PageHeader, FilterChips.
+- Tier 3 `components/pages/`: 16 route compositions plus HomePage and NotFoundPage
+  (`app/not-found.tsx`).
 - `data/*.ts`: typed content, including `[PLACEHOLDER]` copy from the design.
+
+## Implementation notes (verified against the design at 1440)
+
+All 18 screens were measured in headless Chrome against the design board and every section's top
+and height, `h1` rect, and component geometry matched. Choices worth knowing:
+
+- **Layout targets**: the design board's `docH` values are fixed iframe heights, so verification
+  compares each screen's `.w` section tops/heights and `h1` rects instead of document height.
+- **Gallery grid**: the design's 4-column mixed-ratio grid overflows its columns in Chromium
+  (a design bug); the implementation keeps a stable 4-column layout with the same ratios and
+  20px gaps without replicating the overflow.
+- **Form card**: `FormCard` renders label + input groups using `leading-[normal]` so the
+  label (22px), 48px input and 16px gap reproduce the design's 92px field rhythm and 514px
+  admissions card. Labels use `htmlFor`/`id` pairs; submit only routes to `/thank-you`.
+- **PageHeader**: applies `max-w-copy-wide` to the description by default; passing a
+  `descriptionClassName` containing any `max-w-*` token replaces it (News uses `max-w-none`).
+- **FAQ**: `FaqAccordion` renders the open/closed marker as the text glyph `+` in a 36px circle
+  (the design uses a glyph, not an SVG; `PlusIcon` is unused). Answer padding sits inside the
+  paragraph (`pb-6`) while the design puts a margin on it — row heights are identical.
+- **Events**: the date badge renders day and month directly in an 84×84 grid cell.
+- **Footer**: links use 44px tap targets (design links are ~20px tall); row positions differ from
+  the design only by that vertical padding.
+- **Sticky footer**: `/thank-you` and 404 use `min-h-screen` flex layouts so the footer sits at
+  the viewport bottom when content is short.
+- **404**: renders its title as `h1` with `text-h2` styling (design uses `h2`); visual output is
+  identical and the page keeps a single `h1`.
+- **Home hero**: uses `public/westside-compound.jpeg` in the arch frame (the design shows a
+  placeholder); the marquee sits outside the `.w` container as in the design.
+- **Touch and a11y**: chips are real buttons/links with at least 44px targets, form controls are
+  controlled inputs with no `required` attribute, and focus rings use the neon accent.
 
 ## Mobile and tablet decisions (per section type)
 
