@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -22,7 +24,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={nunito.variable}>
       <body className="flex min-h-screen flex-col bg-white font-sans text-navy antialiased">
+        <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );
